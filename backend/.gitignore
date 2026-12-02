@@ -1,0 +1,11 @@
+mobile/.env
+mobile/.env.*
+!mobile/.env.example
+mobile/node_modules/
+mobile/.expo/
+backend/.env
+backend/data/
+backend/node_modules/
+*.db
+*.db-shm
+*.db-wal

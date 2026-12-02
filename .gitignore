@@ -1,0 +1,22 @@
+
+
+# All-in-One documentation safety rules
+# Append to the existing root .gitignore; do not replace existing rules.
+**/node_modules/
+**/.expo/
+**/.env
+**/.env.*
+!**/.env.example
+backend/data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.log
+coverage/
+dist/
