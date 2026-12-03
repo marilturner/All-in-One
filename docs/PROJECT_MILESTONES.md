@@ -140,3 +140,15 @@ Steps: 25–31.
 Issue link: TBD
 
 Suggested labels: mobile, backend, database, inventory, security, documentation, testing, bug. Optional project board: Backlog → Doing → Testing → Done.
+
+<!-- PHASE-F-PUBLISH-V1 -->
+## Phase F extension — existing issue links
+
+| Issue | Additional scope |
+|---|---|
+| [M6 / #6](https://github.com/marilturner/All-in-One/issues/6) | Advanced forecasting and comparison with baseline |
+| [M8 / #8](https://github.com/marilturner/All-in-One/issues/8) | Overdue-order monitoring, audit and PCI DSS-inspired policy |
+| [M9 / #9](https://github.com/marilturner/All-in-One/issues/9) | Phase F automated checks, manual tests, screenshots and demo |
+| [M10 / #10](https://github.com/marilturner/All-in-One/issues/10) | Future production controls, validated forecasting and external data |
+
+Keep issues open until their actual acceptance criteria are verified. See [prepared updates](PHASE_F_ISSUE_UPDATES.md).

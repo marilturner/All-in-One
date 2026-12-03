@@ -36,3 +36,23 @@ Use fictional demo accounts on a trusted LAN. Record starting stock, order ID, b
 | T30 | Final end-to-end demo | All 10 demo actions work or limitations documented |
 
 For the duplicate checkout test, first confirm the selected order is already paid; submit a second POST to its completion route and verify HTTP 409 plus unchanged stock. Use the controlled network test procedure from Step 20. For concurrent refresh testing, use two sessions/devices if available. Mark unavailable tests Not tested, not Pass.
+
+<!-- PHASE-F-PUBLISH-V1 -->
+## Phase F additional tests
+
+| ID | Test | Expected |
+|---|---|---|
+| F01 | Run backend npm test | All discovered tests pass |
+| F02 | Run local tsc --noEmit | Exit zero |
+| F03 | Open both manager screens | Both navigate and load |
+| F04 | Compare weekday, lead time, event scenarios and baseline | Values reflect model; limited history disclosed |
+| F05 | Test invalid advanced forecast parameters | HTTP 400 |
+| F06 | Try new endpoints with server role | HTTP 403 |
+| F07 | Demo-only thresholds 1/2 minutes; create unpaid order | Warning then critical, allowing 30-second scan interval |
+| F08 | Refresh repeatedly and acknowledge alert | No duplicates; employee/time recorded |
+| F09 | Compare order, payment and stock before/after scan | No automatic charge or stock deduction |
+| F10 | Complete ready order through normal checkout | Active tab resolves; history remains |
+| F11 | Restore default thresholds 60/120 and restart | Normal policy restored |
+| F12 | Retest original login, POS, preparation, checkout, inventory and reports | Existing features work |
+
+Follow [Phase F instructions](PHASE_F_ADVANCED_FEATURES.md). Use demo data only. Record observed results and screenshot paths, not assumed passes.

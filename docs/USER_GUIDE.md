@@ -17,3 +17,10 @@ Manage Inventory → select item → choose Receive Stock, Record Waste or Manua
 Sales Reports displays completed mock revenue, order count, products sold, average order and daily breakdown. Inventory Forecast shows historical usage, current stock, target stock and recommended purchases for selected coverage. Recommendations are not automatic purchases.
 
 If a request fails, check connectivity and role. If a POST response is lost, verify persisted data before submitting again. Do not expose passwords or tokens in screenshots.
+
+<!-- PHASE-F-PUBLISH-V1 -->
+## Phase F — Manager tools
+
+Sign in as manager and open Advanced Inventory Forecast. Choose coverage days (1–30), supplier lead days (0–7), and event adjustment (-50% to +100%). Review demand breakdown and recommended purchases. These are estimates, not actual purchase orders. Use the original Inventory Forecast button for the baseline.
+
+Open Compliance & Open Tabs to see unpaid orders, warning/critical alerts and recent history. Acknowledge an alert after reviewing it. Acknowledgment does not pay or cancel an order; use normal order/checkout workflows to resolve it. Never enter real payment card data.

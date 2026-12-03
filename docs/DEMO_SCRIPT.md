@@ -24,3 +24,8 @@ Optional: demonstrate drink-only bar order, receiving stock, waste, low-stock wa
 Closing: “The prototype connects orders, preparation, checkout and inventory to a shared SQLite database. Future work includes production security, independent station tickets and real payment integration.”
 
 Record rehearsal date, commit, device, outcomes and remaining issues. Do not label illustrative screenshots as real evidence.
+
+<!-- PHASE-F-PUBLISH-V1 -->
+## Phase F demonstration extension
+
+After showing the original manager reports, open Advanced Inventory Forecast, compare weekday averages with the seven-day baseline and adjust lead time and event demand. Explain that sparse history affects reliability and recommendations do not place purchase orders. Open Compliance & Open Tabs, show a demo overdue alert and acknowledge it. Explain that these are unpaid orders, not card authorizations; demonstrate that normal checkout remains the only way to complete a mock sale. Use a prepared test alert or controlled demo thresholds; restore default thresholds after testing. Explain PCI DSS-inspired controls and limitations. Record actual rehearsal outcome.

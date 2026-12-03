@@ -1,5 +1,5 @@
 
-import { Redirect, router } from 'expo-router';
+import { Redirect, router, type Href } from 'expo-router';
 
 import {
   View,
@@ -273,6 +273,18 @@ export default function DashboardScreen() {
 
       )}
 
+      {employee.role === 'manager' && (
+        <>
+          <Pressable style={styles.activeCard} onPress={() => router.push('/advanced-forecast' as Href)}>
+            <Text style={styles.activeTitle}>Advanced Inventory Forecast</Text>
+            <Text style={styles.activeStatus}>Weekday demand and purchase planning</Text>
+          </Pressable>
+          <Pressable style={styles.activeCard} onPress={() => router.push('/compliance' as Href)}>
+            <Text style={styles.activeTitle}>Compliance &amp; Open Tabs</Text>
+            <Text style={styles.activeStatus}>Monitor overdue orders and alerts</Text>
+          </Pressable>
+        </>
+      )}
       {/* SIGN OUT BUTTON */}
 
       <Pressable

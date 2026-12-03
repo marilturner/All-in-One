@@ -47,3 +47,10 @@ The project demonstrates the design of a connected POS/inventory workflow. Final
 - Repository: https://github.com/marilturner/All-in-One
 - API, schema, security review, test plan, results and screenshots in docs/.
 - Official Expo, Express, SQLite and GitHub documentation as consulted during development.
+
+<!-- PHASE-F-PUBLISH-V1 -->
+## Phase F — Advanced features extension
+
+The prototype extends its basic seven-day forecast with a weekday-sensitive statistical heuristic using up to 56 completed UTC days, trend adjustment, manager-entered event scenarios, supplier lead time, waste allowance, open-order reserve and reorder-level safety stock. This provides a more detailed purchase-planning estimate, not a validated accuracy improvement. Sparse historical data and closures may bias estimates; no external event or weather feed is used.
+
+The compliance dashboard illustrates manager-controlled exception monitoring of unpaid orders. Persistent alerts and acknowledgments support accountability without charging customers or changing inventory automatically. This is a theoretical PCI DSS-inspired educational extension, not PCI DSS validation. See [Phase F design](PHASE_F_ADVANCED_FEATURES.md), [automated results](PHASE_F_AUTOMATED_TESTS.md) and [manual results](TEST_RESULTS.md). Final outcome and verification dates must reflect actual observed evidence.

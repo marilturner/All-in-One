@@ -44,3 +44,8 @@ erDiagram
 | Soda Cans | 30 | 5 |
 
 These are initial seed values, not current inventory. Foreign keys and stock constraints protect consistency. Sale movements have a unique partial index on order, stock item and reason. Receiving/waste adjustments log actor and signed delta; adjustment requests have no idempotency key.
+
+<!-- PHASE-F-PUBLISH-V1 -->
+## Phase F schema extension
+
+`tab_alerts` is created if absent by management initialization. Fields: `id`, `order_id` (orders foreign key), `severity` (warning/critical), `threshold_minutes`, `created_at`, nullable `acknowledged_by` (users foreign key), nullable `acknowledged_at`. Unique `(order_id, severity)` prevents repeated alerts. Alert creation and acknowledgment are recorded in `audit_logs`. Active alerts are filtered by order status; historical records remain. No real card details are stored. Advanced forecasting uses existing order, recipe, stock and stock-movement records. Existing database data is preserved.

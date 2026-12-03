@@ -1,0 +1,17 @@
+# Phase F — Advanced forecasting and compliance
+
+## Step 32 — Advanced forecasting
+The separate manager screen uses up to 56 completed UTC calendar days since the first recorded order. Historical ingredient consumption comes from paid sale stock movements, not unpaid sales. Missing dates within the observation window are treated as zero; closures and missing data are not distinguishable. Weekday averages are smoothed with three overall-average observations. Recent seven-day demand versus earlier demand adjusts forecasts by a bounded 0.75–1.25 multiplier when sufficient history exists. Manager-entered event adjustment, delivery lead time, average waste, open-order ingredient commitments and reorder-level safety stock contribute to purchase suggestions. Target = ceiling(expected demand + waste allowance + open-order reserve + safety stock); purchase = max(0, target − on hand). Today is excluded from historical averages; the planning horizon begins today. This is a heuristic, not a validated prediction or automatic purchasing system. Sparse data and open-order reserves may overestimate or underestimate demand. UTC days may differ from local business days. No external weather or events feed.
+
+## Step 33 — Compliance and open tabs
+An open tab is an unpaid submitted/preparing/ready order, not a card authorization. The backend checks every 30 seconds while running and on manager refresh. Warning at 60 minutes, critical at 120 minutes; one persistent alert per order and severity. Managers can acknowledge alerts, with employee ID and timestamp recorded. Payment/cancellation resolves active alerts through existing workflows; historical alerts remain. No automatic charge, cancellation or stock deduction. No background monitoring when backend is stopped; no push notifications. API restricted to manager/admin. The new table is created without resetting existing data.
+
+PCI DSS v4.0.1-inspired educational design: requirements 3 (account data protection), 7 (access restriction), 8 (authentication), 10 (logging), 12 (policy). No card data is collected. Requirement 8.2.8 addresses applicable user-session inactivity and reauthentication, not customer tab duration. Thresholds are internal business policy. This prototype is not PCI DSS validated; production would require scoped assessment, encrypted transport, applicable session controls, protected audit logs, retention, incident response and a suitable payment provider. See https://www.pcisecuritystandards.org/document_library/.
+
+## Step 34 — Verification (pending local execution)
+- Run backend `npm test` and mobile `npx tsc --noEmit`.
+- Compare basic and advanced forecasts; verify weekday sample counts, event multiplier, lead time, open orders and limited-history warning.
+- Verify non-manager access denied to all new endpoints.
+- In local demo only, temporarily set TAB_WARNING_MINUTES=1 and TAB_CRITICAL_MINUTES=2 in backend .env, restart, create unpaid order, wait for warning and critical. Acknowledge; refresh; confirm no duplicates, payment or stock change. Complete existing checkout after ready and verify alert history remains. Restore thresholds and restart. Existing older orders may also trigger alerts.
+- Retest original login, ordering, preparation, checkout, inventory and reports.
+- Record actual dates/results and screenshots in TEST_RESULTS.md and DEVELOPMENT_LOG.md; link this document from README and project record. Do not claim unperformed tests passed.

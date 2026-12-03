@@ -1,0 +1,28 @@
+import { useCallback, useRef, useState } from 'react';
+import { Redirect, router, useFocusEffect } from 'expo-router';
+import { ActivityIndicator, Alert, Pressable, ScrollView, Text, View } from 'react-native';
+import { useSession } from '../context/SessionContext';
+import { managementApi, type TabReport } from '../lib/management';
+import { s } from '../lib/management-styles';
+export default function ComplianceScreen(){
+ const {session}=useSession();const token=session?.token;const allowed=session?.user.role==='manager'||session?.user.role==='admin';
+ const [report,setReport]=useState<TabReport|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(true),[ackBusy,setAckBusy]=useState(false),[refresh,setRefresh]=useState(0);const lock=useRef(false);
+ useFocusEffect(useCallback(()=>{if(!token||!allowed)return;let active=true,inFlight=false;setBusy(true);setError('');
+ async function load(){if(inFlight)return;inFlight=true;try{const r=await managementApi.tabs(token!);if(active){setReport(r);setError('');}}catch(e){if(active)setError(e instanceof Error?e.message:'Monitoring request failed');}finally{inFlight=false;if(active)setBusy(false);}}
+ void load();const timer=setInterval(()=>void load(),15000);return()=>{active=false;clearInterval(timer);};},[token,allowed,refresh]));
+ if(!session)return <Redirect href="/"/>;if(!allowed)return <Redirect href="/dashboard"/>;
+ async function ack(id:number){if(!token||lock.current)return;lock.current=true;setAckBusy(true);try{await managementApi.acknowledge(token,id);setRefresh(n=>n+1);}catch(e){Alert.alert('Acknowledgment not confirmed',e instanceof Error?e.message:'Refresh and verify the alert before retrying.');}finally{lock.current=false;setAckBusy(false);}}
+ const overdue=report?.orders.filter(o=>o.ageMinutes>=report.warningMinutes).length??0;
+ const critical=report?.orders.filter(o=>o.ageMinutes>=report.criticalMinutes).length??0;
+ const unack=report?.alerts.filter(a=>!a.acknowledged_at).length??0;
+ return <ScrollView style={s.page} contentContainerStyle={s.content}>
+ <Pressable style={[s.button,s.back]} onPress={()=>router.replace('/dashboard')}><Text style={s.buttonText}>Back to Dashboard</Text></Pressable><Text style={s.title}>Compliance & Open Tabs</Text>
+ <Text style={s.sub}>PCI DSS-inspired educational controls. Not a certification. Open tab = unpaid active order, not a card authorization. No real card data or automatic charges.</Text>
+ <Pressable style={s.button} onPress={()=>setRefresh(n=>n+1)}><Text style={s.buttonText}>Refresh alerts</Text></Pressable>{busy&&<ActivityIndicator color="#31D6B2"/>}{!!error&&<Text style={s.error}>Latest refresh failed: {error}. Displayed data may be stale.</Text>}
+ {report&&<><View style={s.card}><Text style={s.heading}>Monitoring summary</Text><Text style={s.text}>Last checked: {report.checkedAt}</Text><Text style={s.text}>Warning after {report.warningMinutes} min · critical after {report.criticalMinutes} min</Text><Text style={s.number}>{report.orders.length} open orders</Text><Text style={s.warning}>{overdue} overdue</Text><Text style={s.critical}>{critical} critical · {unack} unacknowledged alerts</Text></View>
+ <View style={s.card}><Text style={s.heading}>Active alerts</Text>{report.alerts.length===0&&<Text style={s.text}>No overdue alerts.</Text>}{report.alerts.map(a=><View key={a.id}><Text style={a.severity==='critical'?s.critical:s.warning}>Order #{a.order_id} — {a.severity.toUpperCase()}</Text><Text style={s.text}>Threshold: {a.threshold_minutes} min · {a.created_at} UTC</Text>{a.acknowledged_at?<Text style={s.muted}>Acknowledged by employee #{a.acknowledged_by} at {a.acknowledged_at} UTC</Text>:<Pressable style={[s.button,(ackBusy||!!error)&&s.disabled]} disabled={ackBusy||!!error} onPress={()=>Alert.alert('Acknowledge alert','This records review only. It does not close or pay the order.',[{text:'Cancel',style:'cancel'},{text:'Acknowledge',onPress:()=>void ack(a.id)}])}><Text style={s.buttonText}>Acknowledge alert</Text></Pressable>}</View>)}</View>
+ <View style={s.card}><Text style={s.heading}>All open tabs</Text>{report.orders.length===0&&<Text style={s.text}>No open orders.</Text>}{report.orders.map(o=><View key={o.id}><Text style={o.ageMinutes>=report.criticalMinutes?s.critical:o.ageMinutes>=report.warningMinutes?s.warning:s.heading}>#{o.id} · {o.status} · {o.ageMinutes} min</Text><Text style={s.text}>Outstanding demo total: ${(o.total_cents/100).toFixed(2)}</Text></View>)}</View>
+ <Pressable style={s.button} onPress={()=>router.push('/order')}><Text style={s.buttonText}>Review orders</Text></Pressable><Pressable style={s.button} onPress={()=>router.push('/checkout')}><Text style={s.buttonText}>Open existing checkout</Text></Pressable>
+ <View style={s.card}><Text style={s.heading}>Recent alert history (last 50)</Text>{report.history.map(a=><Text key={a.id} style={s.text}>#{a.order_id} {a.severity} · {a.order_status} · {a.acknowledged_at?'acknowledged':'not acknowledged'} · {a.created_at} UTC</Text>)}</View></>}
+ <View style={s.card}><Text style={s.heading}>Security policy (theoretical)</Text><Text style={s.text}>Manager-only API access; automated alerts and audit events. No PAN, CVV or PIN storage. Acknowledgment is not settlement. Review overdue tabs, confirm status with staff and use authorized existing workflows.</Text><Text style={s.text}>PCI DSS user-session inactivity is different from tab age. Production requires applicable session reauthentication, encrypted transport, scoped payment provider, monitoring and formal assessment. Those controls are not certified or fully implemented here.</Text></View></ScrollView>;
+}

@@ -55,3 +55,23 @@ On December 2, 2026, the supplied ZIP’s unchanged `forecast.js` and `forecast.
 - Pass / Fail / Not tested:
 - Screenshot or issue link:
 - Fix and retest:
+
+<!-- PHASE-F-PUBLISH-V1 -->
+## Phase F test evidence
+
+Automated check runs are recorded in [PHASE_F_AUTOMATED_TESTS.md](PHASE_F_AUTOMATED_TESTS.md). The script does not validate device navigation or live API behavior.
+
+| ID | Manual verification | Actual outcome | Date/evidence |
+|---|---|---|---|
+| F03 | Both manager screens open | Not tested here | Pending |
+| F04 | Advanced forecast scenarios | Not tested here | Pending |
+| F05 | Invalid parameters rejected | Not tested here | Pending |
+| F06 | Non-manager access rejected | Not tested here | Pending |
+| F07 | Warning/critical alerts | Not tested here | Pending |
+| F08 | Deduplication and acknowledgment | Not tested here | Pending |
+| F09 | No automatic charge or stock deduction | Not tested here | Pending |
+| F10 | Normal checkout resolves active tab | Not tested here | Pending |
+| F11 | Restore thresholds | Not tested here | Pending |
+| F12 | Regression tests | Not tested here | Pending |
+
+Update with actual observations, dates and screenshots; preserve earlier evidence.

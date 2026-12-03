@@ -250,6 +250,8 @@ app.get('/forecasts/inventory', auth, roles('manager', 'admin'), (req, res) => {
   })));
 });
 
+require('./management').registerManagement({app,db,auth,roles});
+
 app.use((err, _req, res, _next) => {
   console.error('Request error:', err);
   res.status(500).json({ error: 'Internal server error' });

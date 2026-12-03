@@ -33,3 +33,14 @@ Reports return `summary` (day, order_count, sales_cents), `byProduct` (name, uni
 ## Errors
 
 400 invalid input; 401 missing/invalid credentials or token; 403 forbidden role; 404 missing record; 409 invalid state, duplicate payment or insufficient stock; 500 unexpected server error. An interrupted POST may have succeeded: check records before retrying. All examples use fictional values.
+
+<!-- PHASE-F-PUBLISH-V1 -->
+## Phase F endpoints (manager/admin JWT required)
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/forecasts/advanced?coverDays=3&leadDays=0&eventPercent=0` | Demand forecast; integer coverage 1–30, lead 0–7, event -50 to 100 |
+| GET | `/compliance/tabs` | Scan and return thresholds, open orders, active alerts and latest 50 historical alerts |
+| POST | `/compliance/alerts/:id/acknowledge` | Record manager acknowledgment; rejects missing or resolved alerts |
+
+The original API remains available. The advanced forecast returns `today`, `startDate`, `timezone`, planning inputs and `items` with weekday/daily demand, history, reserves and purchase quantities. Monitoring returns `warningMinutes`, `criticalMinutes`, `checkedAt`, `orders`, `alerts`, `history`. No card data or actual payments are accepted by these features. See `backend/src/management.js` and `mobile/src/lib/management.ts`.

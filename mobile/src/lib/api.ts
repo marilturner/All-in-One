@@ -139,7 +139,7 @@ export class ApiError extends Error {
 }
 
 // Send requests to the backend
-async function request<T>(
+export async function request<T>(
   path: string,
   options: RequestInit = {},
   token?: string

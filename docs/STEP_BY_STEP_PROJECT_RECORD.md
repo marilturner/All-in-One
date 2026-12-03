@@ -360,3 +360,15 @@ Use this file alongside DEVELOPMENT_LOG.md, PROJECT_MILESTONES.md, TEST_PLAN.md 
 - Record missing evidence as not tested, not available, or deferred. Keep failures and retests.
 - Do not upload real .env files, database files, passwords, tokens, customer data or private proposal details.
 - Known limitations: mock payments, local-only HTTP, single order-level preparation status, broad signed-in order visibility, no server-side idempotency for new orders or stock adjustments, historical-average forecasting.
+
+<!-- PHASE-F-PUBLISH-V1 -->
+## Phase F — Additional development steps
+
+### Step 32 — Advanced forecasting
+Objective: improve inventory purchase planning using up to 56 days of sale movements, day-of-week patterns, recent trends, lead time, event scenarios, waste and open orders. Evidence: `backend/src/advanced-forecast.js`, `mobile/src/app/advanced-forecast.tsx`, forecast unit tests. Device verification and actual date: pending unless recorded.
+
+### Step 33 — Compliance and open tabs
+Objective: automatically detect overdue unpaid orders and persist warning/critical alerts, with manager acknowledgment and audit records. Evidence: `backend/src/management.js`, `mobile/src/app/compliance.tsx`, `tab_alerts` table and tests. Mock-only payment policy remains. Default 60/120 minute thresholds are business policy. Device verification and actual date: pending unless recorded.
+
+### Step 34 — Verification and publication
+Run backend tests and TypeScript checks; record manual permissions, alert lifecycle and regression tests; collect screenshots; update issues #6, #8, #9 and #10; publish after review. See [Phase F](PHASE_F_ADVANCED_FEATURES.md) and [actual local automated results](PHASE_F_AUTOMATED_TESTS.md).

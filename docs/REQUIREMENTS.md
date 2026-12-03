@@ -28,3 +28,18 @@ Scope: classroom MVP, fictional employees and mock payments. This is a working-s
 ## Out of scope / future work
 
 Real payment processing, standalone deployment, refunds, hardware integration, independent mixed-station tickets, per-user ownership policies, server-side idempotency for new orders and adjustments, supplier purchasing, advanced demand prediction. Retain original proposal requirements and explicitly identify any deferred items.
+
+<!-- PHASE-F-PUBLISH-V1 -->
+## Phase F requirements
+
+| ID | Requirement | Verification |
+|---|---|---|
+| F32-1 | Manager can compare basic and advanced forecasts | Pending device test |
+| F32-2 | Forecast considers historical weekday demand, trend, event, lead time, waste, open orders and safety stock | Automated and manual checks required |
+| F32-3 | Forecast validates inputs, reports limited history and never recommends negative purchases | Checks required |
+| F33-1 | Manager-only monitor lists unpaid orders and persists warning/critical alerts | Checks required |
+| F33-2 | Alerts deduplicate, escalate and support manager acknowledgment | Checks required |
+| F33-3 | Alert monitoring never automatically charges, cancels or deducts inventory | Checks required |
+| F34-1 | Verify original features and new API authorization; record test evidence | Pending |
+
+All payments remain simulated; PCI DSS-inspired controls are theoretical.
