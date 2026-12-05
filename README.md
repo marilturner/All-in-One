@@ -6,6 +6,15 @@ All-in-One is a mobile point-of-sale (POS) and inventory management prototype fo
 
 > Educational local MVP. Payments are simulated (`MOCK_ONLY`). No real funds, card information or customer personal information should be collected. Not production-ready.
 
+<!-- PHASE-G -->
+## Quick Links
+
+- [Full Wiki](https://github.com/marilturner/All-in-One/wiki)
+- [Project Board](https://github.com/users/marilturner/projects/6)
+- [Issues](https://github.com/marilturner/All-in-One/issues)
+- [Capstone documentation](docs/capstone/Capstone-Index.md)
+- Demo video: pending actual recording
+
 ## Project goals
 
 - Reduce manual order communication and stock counting.
@@ -181,3 +190,15 @@ All ten project milestones are documented through the repository's GitHub Issues
 [View Project Milestones and Development Issues](https://github.com/marilturner/All-in-One/issues)
 
 Development documentation includes retrospective records, implementation details, troubleshooting, automated testing results, current limitations and future enhancements.
+
+
+## Individual Contribution Summary
+
+Solo project. Only verified Done leaf issues count; parent milestones are excluded.
+
+| Team Member | Total Story Points Completed | Contribution % |
+|---|---:|---:|
+| Mari Turner (@marilturner) | Pending verification | Pending |
+| Team Total | Pending verification | Pending |
+
+Replace pending values with the actual completed-point ledger before submission.
