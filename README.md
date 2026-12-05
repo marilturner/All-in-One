@@ -151,3 +151,33 @@ Based on the original project proposal, existing user stories, development guide
 - PCI DSS v4.0.1-inspired design only: simulated payments; no real card data; tab thresholds are internal business policy, not PCI DSS session-inactivity rules. No formal compliance or certification claim.
 
 [Phase F design and testing](docs/PHASE_F_ADVANCED_FEATURES.md) · [Local automated check results](docs/PHASE_F_AUTOMATED_TESTS.md) · [GitHub issue updates](docs/PHASE_F_ISSUE_UPDATES.md).
+
+## Project Wiki
+
+Complete project documentation is available through the official All-in-One GitHub Wiki.
+
+[View the All-in-One Project Wiki](https://github.com/marilturner/All-in-One/wiki)
+
+The Wiki includes:
+
+- Project overview and requirements
+- Installation and setup instructions
+- System architecture diagrams
+- Database design
+- REST API documentation
+- Employee user guide
+- Inventory management
+- Sales reporting
+- Advanced forecasting mathematics
+- PCI DSS-inspired compliance monitoring
+- Testing and quality assurance
+- Complete 34-step development history
+- Future development roadmap
+
+## Project Milestone Documentation
+
+All ten project milestones are documented through the repository's GitHub Issues.
+
+[View Project Milestones and Development Issues](https://github.com/marilturner/All-in-One/issues)
+
+Development documentation includes retrospective records, implementation details, troubleshooting, automated testing results, current limitations and future enhancements.
