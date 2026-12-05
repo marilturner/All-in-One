@@ -192,13 +192,13 @@ All ten project milestones are documented through the repository's GitHub Issues
 Development documentation includes retrospective records, implementation details, troubleshooting, automated testing results, current limitations and future enhancements.
 
 
+
 ## Individual Contribution Summary
 
-Solo project. Only verified Done leaf issues count; parent milestones are excluded.
+Solo project. Based on a 2026-12-05 audit of the 32 leaf stories in [Project #6](https://github.com/users/marilturner/projects/6). Parent milestones, pull requests and future work excluded. This is a provisional snapshot until all completed work and supporting evidence are reconciled.
 
 | Team Member | Total Story Points Completed | Contribution % |
 |---|---:|---:|
-| Mari Turner (@marilturner) | Pending verification | Pending |
-| Team Total | Pending verification | Pending |
+| Mari Turner (@marilturner) | 0 | N/A |
+| **Team Total** | **0** | **N/A** |
 
-Replace pending values with the actual completed-point ledger before submission.
